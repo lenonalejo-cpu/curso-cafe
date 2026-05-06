@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Gran Curso del Café</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #0a0f1e;
+  --bg2:      #111827;
+  --bg3:      #1a2235;
+  --surface:  #1e2d45;
+  --border:   rgba(99,179,237,0.15);
+  --border2:  rgba(99,179,237,0.3);
+  --accent:   #63b3ed;
+  --accent2:  #f6ad55;
+  --accent3:  #68d391;
+  --accent4:  #fc8181;
+  --text:     #e2e8f0;
+  --muted:    #94a3b8;
+  --faint:    rgba(226,232,240,0.45);
+  --grad1:    linear-gradient(135deg,#63b3ed,#9f7aea);
+  --grad2:    linear-gradient(135deg,#f6ad55,#fc8181);
+  --grad3:    linear-gradient(135deg,#68d391,#63b3ed);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Instrument Serif',serif;font-size:18px;line-height:1.75;overflow-x:hidden}
+
+/* ── LIVE BANNER ── */
+.live-banner{background:linear-gradient(90deg,rgba(252,129,129,0.12),rgba(99,179,237,0.12),rgba(252,129,129,0.12));border-bottom:1px solid rgba(252,129,129,0.2);padding:10px 24px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;color:rgba(252,129,129,0.9)}
+.live-dot{display:inline-block;width:6px;height:6px;background:#fc8181;border-radius:50%;margin-right:8px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+
+/* ── FLOAT NAV ── */
+.float-nav{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:999;display:flex;align-items:center;background:rgba(10,15,30,0.92);backdrop-filter:blur(20px);border:1px solid var(--border2);border-radius:100px;padding:5px 7px;box-shadow:0 8px 40px rgba(0,0,0,.7),0 0 0 1px rgba(99,179,237,.1);transition:opacity .35s,transform .35s;max-width:calc(100vw - 24px)}
+.float-nav.hidden{opacity:0;transform:translateX(-50%) translateY(14px);pointer-events:none}
+.fnav-btn{background:var(--accent);color:#0a0f1e;border:none;border-radius:100px;padding:7px 16px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.08em;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:background .2s}
+.fnav-btn:hover{background:var(--accent2)}
+.fnav-links{display:flex;gap:2px;max-width:0;overflow:hidden;transition:max-width .45s ease,padding .3s;padding:0}
+.float-nav.open .fnav-links{max-width:900px;padding:0 6px}
+.fnav-links a{color:var(--muted);text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:11px;white-space:nowrap;padding:6px 9px;border-radius:100px;transition:background .2s,color .2s}
+.fnav-links a:hover,.fnav-links a.active{background:rgba(99,179,237,.15);color:var(--accent)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px;position:relative;background:radial-gradient(ellipse at 20% 30%,rgba(99,179,237,.08) 0%,transparent 50%),radial-gradient(ellipse at 80% 70%,rgba(159,122,234,.07) 0%,transparent 50%)}
+.hero-tag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.25em;color:var(--accent);text-transform:uppercase;margin-bottom:28px;opacity:0;animation:fadeUp .7s ease .1s forwards}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(56px,11vw,108px);font-weight:800;line-height:.92;color:#fff;margin-bottom:16px;opacity:0;animation:fadeUp .7s ease .25s forwards;letter-spacing:-.02em}
+.hero-title em{font-family:'Instrument Serif',serif;font-style:italic;background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(18px,2.5vw,24px);color:var(--muted);margin-bottom:52px;opacity:0;animation:fadeUp .7s ease .4s forwards}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:720px;opacity:0;animation:fadeUp .7s ease .55s forwards}
+.pill{background:rgba(99,179,237,.08);border:1px solid var(--border);color:var(--muted);padding:7px 16px;border-radius:100px;font-family:'JetBrains Mono',monospace;font-size:11px;text-decoration:none;transition:all .22s}
+.pill:hover{background:rgba(99,179,237,.18);border-color:var(--accent);color:var(--accent)}
+.pill.hot{background:rgba(252,129,129,.08);border-color:rgba(252,129,129,.25);color:#fc8181}
+.pill.hot:hover{background:rgba(252,129,129,.18)}
+.pill.calc{background:rgba(159,122,234,.1);border-color:rgba(159,122,234,.3);color:#b794f4}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── CHAPTERS ── */
+.chapter{padding:96px 24px;max-width:880px;margin:0 auto;border-top:1px solid var(--border)}
+.ch-num{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+.ch-title{font-family:'Syne',sans-serif;font-size:clamp(32px,5.5vw,56px);font-weight:800;line-height:1.02;color:#fff;margin-bottom:36px;letter-spacing:-.02em}
+.ch-title em{font-family:'Instrument Serif',serif;font-style:italic;background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ch-intro{font-size:19px;color:var(--muted);margin-bottom:44px;font-style:italic;border-left:3px solid var(--accent);padding-left:18px;line-height:1.6}
+h3{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--accent2);margin:44px 0 14px;letter-spacing:-.01em}
+p{color:var(--faint);margin-bottom:14px}
+strong{color:var(--text)}
+ul,ol{padding-left:22px;color:var(--faint);margin-bottom:14px}
+li{margin-bottom:7px}
+
+/* ── CARDS ── */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:28px 0}
+.card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:22px;transition:border-color .22s,transform .22s}
+.card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.card-icon{font-size:28px;margin-bottom:10px}
+.card-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:#fff;margin-bottom:7px}
+.card-text{font-size:14px;color:var(--muted);line-height:1.6;margin:0}
+
+/* ── STEPS ── */
+.steps{margin:28px 0}
+.step{display:flex;gap:18px;margin-bottom:24px;align-items:flex-start}
+.step-n{flex-shrink:0;width:36px;height:36px;background:var(--accent);color:#0a0f1e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;margin-top:3px}
+.step-body{flex:1}
+.step-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:4px}
+.step-text{font-size:14px;color:var(--muted);margin:0}
+
+/* ── BOXES ── */
+.box{border-radius:14px;padding:24px 28px;margin:32px 0}
+.box-red{background:rgba(252,129,129,.08);border:1px solid rgba(252,129,129,.2)}
+.box-blue{background:rgba(99,179,237,.07);border:1px solid rgba(99,179,237,.18)}
+.box-green{background:rgba(104,211,145,.07);border:1px solid rgba(104,211,145,.18)}
+.box-amber{background:rgba(246,173,85,.07);border:1px solid rgba(246,173,85,.18)}
+.box-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px}
+.box-red .box-tag{color:#fc8181}.box-blue .box-tag{color:var(--accent)}.box-green .box-tag{color:var(--accent3)}.box-amber .box-tag{color:var(--accent2)}
+.box p{margin:0;font-size:15px}
+
+/* ── TABLE ── */
+.tbl{width:100%;border-collapse:collapse;margin:24px 0;font-size:14px}
+.tbl th{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);padding:10px 14px;text-align:left;border-bottom:1px solid var(--border2)}
+.tbl td{padding:11px 14px;color:var(--muted);border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:hover td{background:rgba(99,179,237,.04)}
+.badge{display:inline-block;padding:2px 9px;border-radius:100px;font-family:'JetBrains Mono',monospace;font-size:11px}
+.badge-b{background:rgba(99,179,237,.15);color:var(--accent)}
+.badge-g{background:rgba(104,211,145,.15);color:var(--accent3)}
+.badge-r{background:rgba(252,129,129,.15);color:var(--accent4)}
+.badge-a{background:rgba(246,173,85,.15);color:var(--accent2)}
+
+/* ── ALT BARS ── */
+.alt-bar{display:flex;flex-direction:column;gap:10px;margin:22px 0}
+.alt-row{display:flex;align-items:center;gap:14px}
+.alt-lbl{width:110px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);text-align:right;flex-shrink:0}
+.alt-track{flex:1;height:8px;background:rgba(99,179,237,.1);border-radius:100px;overflow:hidden}
+.alt-fill{height:100%;border-radius:100px;background:var(--grad1)}
+.alt-desc{width:200px;font-size:13px;color:var(--muted)}
+
+/* ── PREP CARD ── */
+.prep-card{background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:26px;margin-bottom:18px}
+.prep-hdr{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.prep-icon{font-size:32px}
+.prep-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:#fff}
+.prep-sub{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.08em}
+.params{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.param{background:rgba(99,179,237,.08);border:1px solid var(--border);padding:5px 12px;border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text)}
+.param span{color:var(--accent)}
+
+/* ── DIVIDER ── */
+.div{text-align:center;padding:18px 0;color:var(--border2);font-size:18px;letter-spacing:14px}
+
+/* ── STATS GRID ── */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:24px 0}
+.stat{background:rgba(252,129,129,.07);border:1px solid rgba(252,129,129,.2);border-radius:14px;padding:18px;text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:#fc8181;line-height:1;margin-bottom:6px}
+.stat-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+
+/* ── TREND CHIPS ── */
+.chips{margin:16px 0}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:100px;font-family:'JetBrains Mono',monospace;font-size:11px;margin:4px 3px 4px 0}
+.chip-g{background:rgba(104,211,145,.12);border:1px solid rgba(104,211,145,.25);color:var(--accent3)}
+.chip-a{background:rgba(246,173,85,.1);border:1px solid rgba(246,173,85,.25);color:var(--accent2)}
+.chip-r{background:rgba(252,129,129,.1);border:1px solid rgba(252,129,129,.25);color:var(--accent4)}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── FOOTER ── */
+footer{text-align:center;padding:72px 24px;border-top:1px solid var(--border)}
+footer p{font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(99,179,237,.35);letter-spacing:.1em;margin-bottom:6px}
+
+/* ════════════════════════════════
+   CALCULADORA — PALETA MODERNA
+   ════════════════════════════════ */
+#calc-section{background:var(--bg2);border-radius:20px;padding:40px 28px;margin:0}
+.calc-input-row{display:flex;align-items:center;gap:14px;background:rgba(159,122,234,.1);border:1px solid rgba(159,122,234,.3);border-radius:14px;padding:16px 22px;margin-bottom:22px}
+.calc-lbl{font-family:'JetBrains Mono',monospace;font-size:12px;color:#b794f4;letter-spacing:.1em;white-space:nowrap}
+.gram-in{font-size:30px;font-weight:700;color:#e9d8fd;background:transparent;border:none;width:80px;outline:none;text-align:right;font-family:'Syne',sans-serif}
+.gram-in::-webkit-inner-spin-button{-webkit-appearance:none}
+.gram-unit{font-size:20px;color:#b794f4;font-family:'Syne',sans-serif;font-weight:700}
+.calc-hint{font-family:'JetBrains Mono',monospace;font-size:11px;color:#b794f4;margin-left:auto}
+.methods-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px}
+
+/* method palettes */
+.mc{border-radius:16px;padding:16px;cursor:pointer;border:2px solid transparent;transition:all .2s}
+.mc:hover{transform:translateY(-2px)}
+.mc.active{border-color:rgba(255,255,255,.25);transform:translateY(-3px)}
+.mc-v60     {background:#1a1040}.mc-aero    {background:#0d1e35}.mc-chemex  {background:#0d2318}
+.mc-french  {background:#271c05}.mc-esp     {background:#2a0d10}.mc-moka    {background:#221030}
+.mc-cold    {background:#0a1c28}.mc-turk    {background:#241508}
+.mc-icon{font-size:22px;margin-bottom:8px;display:block}
+.mc-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:10px}
+.mc-v60 .mc-name{color:#c4b5fd}.mc-aero .mc-name{color:#93c5fd}.mc-chemex .mc-name{color:#86efac}
+.mc-french .mc-name{color:#fcd34d}.mc-esp .mc-name{color:#fca5a5}.mc-moka .mc-name{color:#e879f9}
+.mc-cold .mc-name{color:#67e8f9}.mc-turk .mc-name{color:#fb923c}
+.mc-pill{border-radius:8px;padding:5px 10px;margin-bottom:5px;font-size:13px;font-weight:600;font-family:'Syne',sans-serif}
+.mc-v60 .mc-pill    {background:#3b2a8a;color:#ede9fe}.mc-aero .mc-pill   {background:#1e3a5f;color:#dbeafe}
+.mc-chemex .mc-pill {background:#14532d;color:#dcfce7}.mc-french .mc-pill {background:#713f12;color:#fef9c3}
+.mc-esp .mc-pill    {background:#7f1d1d;color:#fee2e2}.mc-moka .mc-pill   {background:#581c87;color:#fae8ff}
+.mc-cold .mc-pill   {background:#164e63;color:#cffafe}.mc-turk .mc-pill   {background:#7c2d12;color:#fff7ed}
+.mc-params{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.07)}
+.mc-chip{font-size:10px;padding:2px 7px;border-radius:5px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.4);font-family:'JetBrains Mono',monospace}
+
+/* detail panel */
+.detail{margin-top:18px;border-radius:16px;padding:22px;display:none}
+.detail.show{display:block}
+.dp-v60{background:#120d2e}.dp-aero{background:#071624}.dp-chemex{background:#071a0f}
+.dp-french{background:#1a1200}.dp-esp{background:#1a0607}.dp-moka{background:#170a22}
+.dp-cold{background:#06131a}.dp-turk{background:#180e05}
+.detail-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:14px}
+.ratio-bar{display:flex;gap:8px;align-items:center;margin-bottom:16px}
+.rbar{height:7px;border-radius:100px;transition:width .4s}
+.rbar-coffee{background:var(--accent2)}.rbar-water{background:var(--accent)}
+.rlbl{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+.steps-ol{list-style:none;counter-reset:s;padding:0}
+.steps-ol li{counter-increment:s;display:flex;gap:10px;font-size:14px;color:var(--muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);line-height:1.6}
+.steps-ol li:last-child{border-bottom:none}
+.steps-ol li::before{content:counter(s);flex-shrink:0;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;margin-top:1px;color:#fff}
+.dp-v60   .steps-ol li::before{background:#7c3aed}
+.dp-aero  .steps-ol li::before{background:#2563eb}
+.dp-chemex.steps-ol li::before{background:#16a34a}
+.dp-french .steps-ol li::before{background:#d97706}
+.dp-esp   .steps-ol li::before{background:#dc2626}
+.dp-moka  .steps-ol li::before{background:#9333ea}
+.dp-cold  .steps-ol li::before{background:#0891b2}
+.dp-turk  .steps-ol li::before{background:#ea580c}
+</style>
+</head>
+<body>
+
+<div class="live-banner">
+  <span class="live-dot"></span>
+  DATOS VIVOS · Mayo 2026 &nbsp;·&nbsp; Arábica ~$2.95/lb &nbsp;·&nbsp; Colombia Q1 2026: producción -33.5% &nbsp;·&nbsp; Brasil: cosecha récord proyectada
+</div>
+
+<nav class="float-nav hidden" id="floatNav">
+  <button class="fnav-btn" id="navBtn">&#9749; Capítulos</button>
+  <div class="fnav-links" id="navLinks">
+    <a href="#cap1">I·Botánica</a>
+    <a href="#cap2">II·Especies</a>
+    <a href="#cap3">III·Variedades</a>
+    <a href="#cap4">IV·Procesos</a>
+    <a href="#cap5">V·Terroir</a>
+    <a href="#cap6">VI·Tostión</a>
+    <a href="#cap7">VII·Molienda</a>
+    <a href="#cap8">VIII·Preparación</a>
+    <a href="#cap9">IX·Empaques</a>
+    <a href="#cap10">X·Notas</a>
+    <a href="#cap11">XI·2026</a>
+    <a href="#cap12">XII·Calc</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">Curso Completo · De la Semilla a la Taza · 2026</div>
+  <h1 class="hero-title">El Gran<br><em>Curso</em><br>del Café</h1>
+  <p class="hero-sub">Botánica · Especies · Variedades · Procesos · Terroir · Tostión · Preparación</p>
+  <nav class="hero-pills">
+    <a class="pill" href="#cap1">I · Botánica</a>
+    <a class="pill" href="#cap2">II · Especies</a>
+    <a class="pill" href="#cap3">III · Variedades</a>
+    <a class="pill" href="#cap4">IV · Procesos</a>
+    <a class="pill" href="#cap5">V · Terroir</a>
+    <a class="pill" href="#cap6">VI · Tostión</a>
+    <a class="pill" href="#cap7">VII · Molienda</a>
+    <a class="pill" href="#cap8">VIII · Preparación</a>
+    <a class="pill" href="#cap9">IX · Empaques</a>
+    <a class="pill" href="#cap10">X · Notas</a>
+    <a class="pill hot" href="#cap11">XI · El Café en 2026 &#9679;</a>
+    <a class="pill calc" href="#cap12">XII · Calculadora</a>
+  </nav>
+</section>
+
+<!-- I -->
+<section class="chapter reveal" id="cap1">
+  <div class="ch-num">Capítulo I</div>
+  <h2 class="ch-title">El café <em>por dentro</em>: Botánica básica</h2>
+  <p class="ch-intro">Antes de entender el sabor, hay que entender la planta. Todo lo que ocurre en la taza tiene su origen en la biología del cafeto.</p>
+  <p>El café pertenece al género <strong>Coffea</strong>, familia Rubiaceae. Es un arbusto de hoja perenne que produce flores blancas de aroma jazmínico y frutos llamados "cerezas de café" — pequeñas drupas que, al madurar, contienen las semillas que llamamos granos.</p>
+  <h3>Anatomía de la cereza</h3>
+  <div class="card-grid">
+    <div class="card"><div class="card-icon">&#127826;</div><div class="card-title">Epicarpio (piel)</div><p class="card-text">Capa exterior roja, amarilla o naranja según la variedad. Contiene antioxidantes que influyen en el proceso Natural.</p></div>
+    <div class="card"><div class="card-icon">&#127855;</div><div class="card-title">Mesocarpio (mucílago)</div><p class="card-text">Capa azucarada y gelatinosa. Es la clave de los procesos Honey. Su nivel de remoción determina el perfil del café.</p></div>
+    <div class="card"><div class="card-icon">&#128220;</div><div class="card-title">Endocarpio (pergamino)</div><p class="card-text">Capa papirácea que protege el grano verde durante el secado. Se retira en la trilla antes de exportar.</p></div>
+    <div class="card"><div class="card-icon">&#127807;</div><div class="card-title">Espermodermo (plateada)</div><p class="card-text">Membrana delgadísima. Al tostar se separa formando el "chaff" o cascarilla.</p></div>
+    <div class="card"><div class="card-icon">&#9749;</div><div class="card-title">Endospermo (el grano)</div><p class="card-text">La semilla propiamente dicha. Aquí se almacenan lípidos, ácidos, azúcares y proteínas que generan el sabor al tostar.</p></div>
+  </div>
+  <div class="box box-amber"><div class="box-tag">Concepto clave</div><p>Una cereza tiene <strong>dos granos</strong> enfrentados. Cuando solo se desarrolla uno queda redondeado — se llama <strong>peaberry</strong> o caracol. Muchos creen que concentra más sabor al ser el único receptor de nutrientes de la cereza.</p></div>
+</section>
+
+<!-- II -->
+<section class="chapter reveal" id="cap2">
+  <div class="ch-num">Capítulo II</div>
+  <h2 class="ch-title">Las grandes <em>especies</em>: Arábica, Robusta y más</h2>
+  <p class="ch-intro">No todo el café es igual. La especie determina el potencial genético de sabor, la resistencia y las condiciones de cultivo.</p>
+  <table class="tbl">
+    <thead><tr><th>Especie</th><th>Altitud</th><th>Cafeína</th><th>Perfil</th><th>% mercado</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Coffea arabica</strong></td><td>1.000–2.500 m</td><td>1–1.5%</td><td>Aromático, ácido, complejo</td><td>~60%</td></tr>
+      <tr><td><strong>Canephora (Robusta)</strong></td><td>0–800 m</td><td>2–2.7%</td><td>Terroso, amargo, cuerpo alto</td><td>~38%</td></tr>
+      <tr><td><strong>Coffea liberica</strong></td><td>Baja</td><td>~1.2%</td><td>Floral, madera, fruta tropical</td><td>&lt;2%</td></tr>
+      <tr><td><strong>Coffea eugenioides</strong></td><td>Media-alta</td><td>~0.4%</td><td>Suave, caramelo, muy baja cafeína</td><td>Raro</td></tr>
+    </tbody>
+  </table>
+  <div class="box box-blue"><div class="box-tag">Dato fascinante</div><p>El Arábica es un <strong>híbrido natural</strong> entre Eugenioides y Canephora ocurrido hace ~10.000–20.000 años en Etiopía. Heredó genoma doble (44 cromosomas) — de ahí su mayor complejidad aromática y también su mayor fragilidad.</p></div>
+  <p>El café specialty (+80 puntos SCA) es casi exclusivamente Arábica porque su estructura genética acumula ácidos orgánicos complejos, azúcares y precursores aromáticos que el Robusta no tiene en igual cantidad. A mayor altitud, grano madura más lento → más concentración de compuestos → más sabor.</p>
+</section>
+
+<!-- III -->
+<section class="chapter reveal" id="cap3">
+  <div class="ch-num">Capítulo III</div>
+  <h2 class="ch-title">Variedades <em>Arábica</em>: Por qué existe el Bourbon Rosado</h2>
+  <p class="ch-intro">Dentro del Arábica hay decenas de variedades — naturales, cultivadas, mutaciones y cruces. Cada una tiene perfil, historia y complejidad propios.</p>
+  <h3>El árbol genealógico</h3>
+  <p>Todo el Arábica cultivado desciende de dos linajes: <strong>Typica</strong> y <strong>Bourbon</strong>. El resto son cruces, mutaciones o selecciones.</p>
+  <div class="steps">
+    <div class="step"><div class="step-n">T</div><div class="step-body"><div class="step-title">Typica — El ancestro</div><p class="step-text">De Etiopía a Yemen, luego a Java (holandeses) y a Martinica (franceses). Base de variedades americanas. Grano elongado, porte alto, taza limpia y dulce.</p></div></div>
+    <div class="step"><div class="step-n">B</div><div class="step-body"><div class="step-title">Bourbon — La gran mutación</div><p class="step-text">Mutación natural de Typica en la isla Bourbon (hoy Reunión). Sabor más redondo, dulce, notas de frutos rojos y caramelo. Base de decenas de variedades modernas.</p></div></div>
+  </div>
+  <h3>Por qué el Bourbon tiene colores</h3>
+  <p>El color del fruto maduro es un <strong>rasgo genético</strong>. No cambia el sabor radicalmente pero sí marca la identidad varietal y puede influir levemente en dulzor y acidez:</p>
+  <div class="card-grid">
+    <div class="card"><div class="card-icon">&#128308;</div><div class="card-title">Bourbon Rojo</div><p class="card-text">El clásico. Balanceado, dulce, acidez agradable, notas de fruta roja. El más cultivado en Colombia, Brasil y Ruanda.</p></div>
+    <div class="card"><div class="card-icon">&#128993;</div><div class="card-title">Bourbon Amarillo</div><p class="card-text">Mutación de fruto amarillo. Muy popular en Brasil (Amarelo). Dulzor más intenso, menos acidez perceptible, notas de durazno y miel.</p></div>
+    <div class="card"><div class="card-icon">&#127800;</div><div class="card-title">Bourbon Rosado (Pink)</div><p class="card-text">El más especial. Cruce natural rojo × amarillo. Fruto rosado-anaranjado. Flores, frutas tropicales, té de rosas. Difícil de cultivar. El Huila colombiano es su gran terroir.</p></div>
+    <div class="card"><div class="card-icon">&#127828;</div><div class="card-title">Bourbon Naranja</div><p class="card-text">Menos común. Perfil intermedio entre amarillo y rosado. Se encuentra principalmente en El Salvador.</p></div>
+  </div>
+  <h3>Otras variedades importantes</h3>
+  <table class="tbl">
+    <thead><tr><th>Variedad</th><th>Origen</th><th>Perfil</th><th>Dato clave</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Gesha / Geisha</strong></td><td>Etiopía → Panamá</td><td>Jazmín, bergamota, té, frutas tropicales</td><td>La más cotizada. La Esmeralda la popularizó en 2004.</td></tr>
+      <tr><td><strong>Wush Wush</strong></td><td>Etiopía (Kaffa)</td><td>Floral extremo, frutas amarillas, té blanco</td><td>Heirloom etíope cultivada en Colombia (Huila). Rarísima, perfil casi idéntico al Gesha pero propio.</td></tr>
+      <tr><td><strong>Caturra</strong></td><td>Mutación Bourbon (Brasil)</td><td>Cítrico, limpio, acidez viva</td><td>Porte bajo. Muy cultivado en Colombia.</td></tr>
+      <tr><td><strong>Catuaí</strong></td><td>Caturra × Mundo Novo</td><td>Balanceado, dulce, cuerpo medio</td><td>Alta productividad. Rojo o amarillo.</td></tr>
+      <tr><td><strong>Pacamara</strong></td><td>Pacas × Maragogype (El Salvador)</td><td>Complejo, achocolatado, herbáceo</td><td>Grano gigante. Taza controversial pero memorable.</td></tr>
+      <tr><td><strong>SL28 / SL34</strong></td><td>Kenia (Scott Laboratories)</td><td>Grosella negra, tomate, acidez fosfórica</td><td>La acidez característica del café keniano.</td></tr>
+      <tr><td><strong>Laurina (Bourbon Pointu)</strong></td><td>Mutación Bourbon (Reunión)</td><td>Suave, dulce, caramelo, muy baja acidez</td><td>Solo 0.6% de cafeína. Extremadamente rara. Sabor delicado.</td></tr>
+      <tr><td><strong>Híbrido de Timor (HDT)</strong></td><td>Timor (cruce natural Arábica × Robusta)</td><td>Cuerpo alto, menos complejidad</td><td>Base genética de Castillo, Catimor y Sarchimor. Resistente a roya.</td></tr>
+      <tr><td><strong>Catimor</strong></td><td>Caturra × HDT</td><td>Productivo, cuerpo, menos complejidad</td><td>Muy cultivado en Asia y América Latina. Resistente pero taza más plana.</td></tr>
+      <tr><td><strong>Pacas</strong></td><td>Mutación Bourbon (El Salvador)</td><td>Dulce, cítrico, limpio</td><td>Padre del Pacamara. Porte compacto, buena taza.</td></tr>
+      <tr><td><strong>Villa Sarchí</strong></td><td>Mutación Bourbon (Costa Rica)</td><td>Acidez brillante, floral, cítrico</td><td>Muy resistente al viento. Base de blends de Costa Rica.</td></tr>
+      <tr><td><strong>Tabi</strong></td><td>Colombia (CENICAFÉ)</td><td>Dulce, limpio, frutal</td><td>Typica × Bourbon × Timor. Resistente a roya.</td></tr>
+      <tr><td><strong>Castillo</strong></td><td>Colombia (CENICAFÉ)</td><td>Cuerpo, dulzor, baja acidez</td><td>El más resistente a roya en Colombia. Controversial en specialty.</td></tr>
+      <tr><td><strong>Java (CENICAFÉ)</strong></td><td>Colombia</td><td>Chocolate, frutos secos, especias</td><td>Desarrollado en Nariño. Grano grande, muy aromático.</td></tr>
+    </tbody>
+  </table>
+  <div class="box box-green"><div class="box-tag">Colombia y sus variedades</div><p>Colombia tiene uno de los patrimonios varietales más ricos del mundo. El Huila es el corazón del Pink Bourbon y el Wush Wush. Nariño produce Caturra de altísima acidez. Cauca y Antioquia completan el mosaico.</p></div>
+</section>
+
+<!-- IV -->
+<section class="chapter reveal" id="cap4">
+  <div class="ch-num">Capítulo IV</div>
+  <h2 class="ch-title">Los <em>Procesos</em>: Por qué el café sabe diferente</h2>
+  <p class="ch-intro">El proceso es lo que ocurre con la cereza después de la cosecha. Es la decisión más influyente en el perfil final — más que la variedad en muchos casos.</p>
+  <p>A mayor contacto del grano con el mucílago durante el secado → mayor fermentación → más frutalidad, cuerpo y dulzor. A menor contacto → más limpieza, acidez y claridad.</p>
+  <div class="div">· · ·</div>
+  <h3>1. Lavado (Washed)</h3>
+  <div class="prep-card">
+    <div class="prep-hdr"><div class="prep-icon">&#128167;</div><div><div class="prep-name">Proceso Lavado</div><div class="prep-sub">El más limpio · Claridad · Acidez brillante</div></div></div>
+    <p>Se retira toda la pulpa y el mucílago <strong>antes</strong> del secado. El grano seca dentro de su pergamino, limpio.</p>
+    <div class="steps">
+      <div class="step"><div class="step-n">1</div><div class="step-body"><div class="step-title">Despulpado</div><p class="step-text">Máquina despulpadora retira la piel y la mayor parte de la pulpa mecánicamente.</p></div></div>
+      <div class="step"><div class="step-n">2</div><div class="step-body"><div class="step-title">Fermentación en tanque</div><p class="step-text">El grano reposa en agua o en seco 12–72 horas. Bacterias y levaduras digieren el mucílago restante.</p></div></div>
+      <div class="step"><div class="step-n">3</div><div class="step-body"><div class="step-title">Lavado final</div><p class="step-text">Se lava con agua limpia retirando todo rastro de mucílago.</p></div></div>
+      <div class="step"><div class="step-n">4</div><div class="step-body"><div class="step-title">Secado en pergamino</div><p class="step-text">En camas africanas o patios 2–4 semanas hasta 11–12% de humedad.</p></div></div>
+    </div>
+    <div class="box box-blue"><div class="box-tag">Perfil de taza</div><p><strong>Limpio, brillante, floral.</strong> Acidez definida. La variedad y el terroir hablan sin intermediarios. Colombia, Etiopía y Guatemala son grandes productores de lavados icónicos.</p></div>
+  </div>
+  <div class="div">· · ·</div>
+  <h3>2. Natural (Dry)</h3>
+  <div class="prep-card">
+    <div class="prep-hdr"><div class="prep-icon">&#9728;</div><div><div class="prep-name">Proceso Natural</div><div class="prep-sub">El más antiguo · Frutal · Vino · Cuerpo alto</div></div></div>
+    <p>La cereza entera seca directamente al sol. El grano fermenta dentro del fruto durante semanas. El método más antiguo — así empezó en Etiopía y Yemen.</p>
+    <div class="steps">
+      <div class="step"><div class="step-n">1</div><div class="step-body"><div class="step-title">Flotación y selección</div><p class="step-text">Cerezas en agua: las que flotan (inmaduras o dañadas) se descartan.</p></div></div>
+      <div class="step"><div class="step-n">2</div><div class="step-body"><div class="step-title">Secado directo</div><p class="step-text">Cerezas enteras en camas africanas. Se voltean varias veces al día. Tarda 3–6 semanas. Requiere clima seco.</p></div></div>
+      <div class="step"><div class="step-n">3</div><div class="step-body"><div class="step-title">Trilla</div><p class="step-text">Se retira la piel seca, pulpa deshidratada y pergamino. El grano reposa antes de exportar.</p></div></div>
+    </div>
+    <div class="box box-amber"><div class="box-tag">Perfil de taza</div><p><strong>Frutas del bosque, vino, ron, chocolate negro.</strong> Cuerpo alto, dulzor intenso, acidez suave. Etiopía Yirgacheffe natural es el ejemplo clásico. Brasil es el mayor productor mundial de naturales.</p></div>
+  </div>
+  <div class="div">· · ·</div>
+  <h3>3. Honey — La familia intermedia</h3>
+  <p>Se retira la piel pero se deja parte o todo el mucílago durante el secado. El nombre viene de que el mucílago parece miel pegajosa. El color indica cuánto mucílago se dejó:</p>
+  <table class="tbl">
+    <thead><tr><th>Tipo</th><th>Mucílago</th><th>Secado</th><th>Perfil</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge badge-b">White Honey</span></td><td>~10–20%</td><td>8–10 días</td><td>Casi lavado. Limpio, acidez alta.</td></tr>
+      <tr><td><span class="badge badge-g">Yellow Honey</span></td><td>~25–50%</td><td>10–14 días</td><td>Floral, cítrico, dulzor adicional.</td></tr>
+      <tr><td><span class="badge badge-a">Orange Honey</span></td><td>~50–75%</td><td>14–18 días</td><td>Frutas tropicales, caramelo.</td></tr>
+      <tr><td><span class="badge badge-r">Red Honey</span></td><td>~75–90%</td><td>18–25 días</td><td>Frutal intenso, melaza, panela.</td></tr>
+      <tr><td><span class="badge" style="background:rgba(30,20,10,.8);color:#c8a87a;border:1px solid #555">Black Honey</span></td><td>~90–100%</td><td>25–30+ días</td><td>Casi natural. Muy dulce, achocolatado.</td></tr>
+    </tbody>
+  </table>
+  <div class="box box-green"><div class="box-tag">Por qué cambia el color</div><p>El mucílago se oxida al secar: empieza amarillo, se torna naranja, luego rojo y casi negro. El color final indica cuánto mucílago tuvo y cuánto fermentó. <strong>Costa Rica</strong> es el gran referente del proceso Honey.</p></div>
+  <div class="div">· · ·</div>
+  <h3>4. Anaeróbicos y Experimentales</h3>
+  <div class="card-grid">
+    <div class="card"><div class="card-icon">&#9879;</div><div class="card-title">Anaeróbico Lavado</div><p class="card-text">Despulpado en tanque sellado sin oxígeno. CO2 presuriza el tanque. Perfil: intenso, limpio, especiado, casi whisky.</p></div>
+    <div class="card"><div class="card-icon">&#127870;</div><div class="card-title">Anaeróbico Natural</div><p class="card-text">Cereza entera en tanque sellado. Los más radicales. Ron, vino, fermentación intensa. Muy buscado en competencias.</p></div>
+    <div class="card"><div class="card-icon">&#129514;</div><div class="card-title">Carbonic Maceration</div><p class="card-text">CO2 inyectado. Fermentación intracelular. Perfil muy limpio, frutal, floral, casi artificial de tan preciso.</p></div>
+    <div class="card"><div class="card-icon">&#129671;</div><div class="card-title">Lactic / Extended</div><p class="card-text">Favorece bacterias lácticas. Perfil cremoso, yogur, mantequilla, fruta madura. Muy popular en WBC.</p></div>
+  </div>
+</section>
+
+<!-- V -->
+<section class="chapter reveal" id="cap5">
+  <div class="ch-num">Capítulo V</div>
+  <h2 class="ch-title">Altitud &amp; <em>Terroir</em></h2>
+  <p class="ch-intro">La altitud es el factor ambiental más determinante en la calidad. No es esnobismo — tiene una explicación biológica precisa.</p>
+  <p>A mayor altura → temperaturas más bajas → el fruto madura <strong>más lentamente</strong> → el grano acumula más azúcares, ácidos orgánicos complejos y compuestos aromáticos. Es el mismo principio de las uvas de altura que producen mejores vinos.</p>
+  <div class="alt-bar">
+    <div class="alt-row"><div class="alt-lbl">800–1.000 m</div><div class="alt-track"><div class="alt-fill" style="width:28%"></div></div><div class="alt-desc">Robusta. Cuerpo, amargo, plano.</div></div>
+    <div class="alt-row"><div class="alt-lbl">1.000–1.400 m</div><div class="alt-track"><div class="alt-fill" style="width:46%"></div></div><div class="alt-desc">Specialty básico. Dulce.</div></div>
+    <div class="alt-row"><div class="alt-lbl">1.400–1.700 m</div><div class="alt-track"><div class="alt-fill" style="width:63%"></div></div><div class="alt-desc">Specialty medio. Frutal, acidez.</div></div>
+    <div class="alt-row"><div class="alt-lbl">1.700–2.000 m</div><div class="alt-track"><div class="alt-fill" style="width:81%"></div></div><div class="alt-desc">Specialty alto. Floral, complejo.</div></div>
+    <div class="alt-row"><div class="alt-lbl">2.000–2.500 m</div><div class="alt-track"><div class="alt-fill" style="width:97%"></div></div><div class="alt-desc">Excepcional. Jazmín, frutas exóticas.</div></div>
+  </div>
+  <div class="box box-red"><div class="box-tag">Matiz importante</div><p>La altitud sola no garantiza calidad. También importan: variedad, suelo volcánico, lluvia, orientación del terreno y manejo agronómico. Todo junto forma el <strong>terroir</strong>.</p></div>
+  <h3>Grandes terroirs del mundo</h3>
+  <div class="card-grid">
+    <div class="card"><div class="card-icon">&#127466;&#127481;</div><div class="card-title">Etiopía — Yirgacheffe, Sidama, Guji</div><p class="card-text">Origen del café. Variedades silvestres únicas. Lavados: jazmín, bergamota. Naturales: arándano, vino, rosa.</p></div>
+    <div class="card"><div class="card-icon">&#127464;&#127476;</div><div class="card-title">Colombia — Huila, Nariño, Cauca</div><p class="card-text">Dos cosechas al año. Huila: Pink Bourbon y Wush Wush. Nariño: acidez punzante. Cauca: dulzor y equilibrio.</p></div>
+    <div class="card"><div class="card-icon">&#127472;&#127466;</div><div class="card-title">Kenia — Kirinyaga, Nyeri</div><p class="card-text">SL28 y SL34. Acidez fosfórica única. Grosella negra, tomate, fruta tropical.</p></div>
+    <div class="card"><div class="card-icon">&#127477;&#127462;</div><div class="card-title">Panamá — Boquete</div><p class="card-text">Casa del Gesha. Hacienda La Esmeralda produce el café más caro en subasta del mundo.</p></div>
+    <div class="card"><div class="card-icon">&#127464;&#127479;</div><div class="card-title">Costa Rica — Tarrazú</div><p class="card-text">Rey de los Honey. Microbeneficiados con control extremo. Taza limpia, caramelada.</p></div>
+    <div class="card"><div class="card-icon">&#127486;&#127466;</div><div class="card-title">Yemen — Haraaz, Haymah</div><p class="card-text">Origen histórico. Naturales extremos. Tabaco, cuero, especias, vino añejo.</p></div>
+  </div>
+</section>
+
+<!-- VI -->
+<section class="chapter reveal" id="cap6">
+  <div class="ch-num">Capítulo VI</div>
+  <h2 class="ch-title">La <em>Tostión</em>: Donde el sabor se construye</h2>
+  <p class="ch-intro">El tostador es el cocinero del café. Una misma variedad con proceso idéntico puede saber completamente diferente según la tostión.</p>
+  <p>Al calentar el grano verde ocurren cientos de reacciones: la <strong>Reacción de Maillard</strong> (aromas complejos), la <strong>caramelización</strong> (dulzor), y la ruptura o creación de ácidos. El tueste define el equilibrio acidez-dulzor-amargor.</p>
+  <table class="tbl">
+    <thead><tr><th>Nivel</th><th>Color</th><th>Temp.</th><th>Perfil</th><th>Uso ideal</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Light / Clara</strong></td><td>Canela claro</td><td>180–205°C</td><td>Acidez alta, floral, frutal, conserva terroir</td><td>V60, Chemex, Aeropress</td></tr>
+      <tr><td><strong>Medium Light</strong></td><td>Marrón claro</td><td>205–215°C</td><td>Acidez + dulzor emergente, complejidad máxima</td><td>Filter, Pour-over</td></tr>
+      <tr><td><strong>Medium / Media</strong></td><td>Marrón</td><td>215–225°C</td><td>Balance acidez-cuerpo-dulzor. Chocolate, nuez</td><td>Espresso, Moka, Filter</td></tr>
+      <tr><td><strong>Medium Dark</strong></td><td>Marrón oscuro</td><td>225–235°C</td><td>Cuerpo alto, acidez baja, caramelo</td><td>Espresso, leche</td></tr>
+      <tr><td><strong>Dark / Oscura</strong></td><td>Casi negro</td><td>235–250°C</td><td>Amargo dominante, ahumado. Se pierde el terroir.</td><td>Espresso comercial</td></tr>
+    </tbody>
+  </table>
+  <div class="box box-red"><div class="box-tag">El gran malentendido</div><p>El café oscuro <strong>no</strong> tiene más cafeína. La tostión degrada la cafeína. Un café claro tiene ligeramente más cafeína que uno oscuro. El sabor intenso del oscuro es amargor de productos de combustión, no cafeína.</p></div>
+  <h3>Los cracks — cómo controlan los tostadores</h3>
+  <div class="steps">
+    <div class="step"><div class="step-n">1</div><div class="step-body"><div class="step-title">Primer crack (~196°C)</div><p class="step-text">El grano suelta vapor y CO2 bruscamente. Suena como palomitas. Es el umbral mínimo de tostión.</p></div></div>
+    <div class="step"><div class="step-n">2</div><div class="step-body"><div class="step-title">Entre cracks — zona specialty</div><p class="step-text">La mayoría de roasters de specialty terminan aquí. Ventana de máxima complejidad.</p></div></div>
+    <div class="step"><div class="step-n">3</div><div class="step-body"><div class="step-title">Segundo crack (~224°C)</div><p class="step-text">Ruptura celular. Salida de aceites. Aquí empieza French Roast e Italian. Muchos aromas originales ya se quemaron.</p></div></div>
+  </div>
+  <div class="box box-amber"><div class="box-tag">Reposo post-tostión</div><p>Un café recién tostado necesita <strong>5–7 días de reposo</strong> (filter) o 10–14 días (espresso) para degasificar el CO2. Muy fresco sabe plano o a hierba. Los empaques con válvula unidireccional permiten que salga el gas sin que entre oxígeno.</p></div>
+</section>
+
+<!-- VII -->
+<section class="chapter reveal" id="cap7">
+  <div class="ch-num">Capítulo VII</div>
+  <h2 class="ch-title">La <em>Molienda</em>: El tamaño que lo cambia todo</h2>
+  <p class="ch-intro">Resumen de referencia rápida — la molienda es la variable de ajuste más inmediata.</p>
+  <table class="tbl">
+    <thead><tr><th>Grosor</th><th>Referencia táctil</th><th>Método</th></tr></thead>
+    <tbody>
+      <tr><td>Extra fina</td><td>Harina</td><td>Café turco / árabe</td></tr>
+      <tr><td>Fina</td><td>Azúcar refinada</td><td>Espresso</td></tr>
+      <tr><td>Media-fina</td><td>Sal de mesa</td><td>Moka, Aeropress rápido</td></tr>
+      <tr><td>Media</td><td>Arena fina</td><td>Dripper, V60, Kalita</td></tr>
+      <tr><td>Media-gruesa</td><td>Arena gruesa</td><td>Chemex, Clever, Sifón</td></tr>
+      <tr><td>Gruesa</td><td>Sal gruesa</td><td>French Press, Cold Brew</td></tr>
+      <tr><td>Extra gruesa</td><td>Pimienta molida gruesa</td><td>Cold Brew lento</td></tr>
+    </tbody>
+  </table>
+  <div class="box box-blue"><div class="box-tag">Regla de oro</div><p><strong>Más fino = más extracción = más amargo</strong> (si te pasas: sobre-extraído). <strong>Más grueso = menos extracción = más ácido/aguado</strong> (si te quedas corto: sub-extraído). Ajusta la molienda antes de tocar cualquier otra variable.</p></div>
+</section>
+
+<!-- VIII -->
+<section class="chapter reveal" id="cap8">
+  <div class="ch-num">Capítulo VIII</div>
+  <h2 class="ch-title">Métodos de <em>Preparación</em></h2>
+  <p class="ch-intro">No todos los cafés brillan en todos los métodos. La calculadora del Capítulo XII te da las recetas exactas para cada uno.</p>
+  <div class="prep-card"><div class="prep-hdr"><div class="prep-icon">&#9651;</div><div><div class="prep-name">V60 / Hario</div><div class="prep-sub">Pour-over · Filtro papel · Técnica activa</div></div></div><div class="params"><div class="param"><span>Ratio:</span> 1:15–1:17</div><div class="param"><span>Agua:</span> 93–96°C</div><div class="param"><span>Tiempo:</span> 2:30–3:30 min</div></div><p>Mayor control y máxima expresión del terroir. Filtro de papel retiene aceites → taza limpia, brillante, acidez definida. Ideal para lavados de origen único, Gesha, Wush Wush y cafés florales.</p></div>
+  <div class="prep-card"><div class="prep-hdr"><div class="prep-icon">&#11044;</div><div><div class="prep-name">AeroPress</div><div class="prep-sub">Versátil · Presión manual · Rápido</div></div></div><div class="params"><div class="param"><span>Tiempo:</span> 1–2:30 min</div><div class="param"><span>Temp:</span> 80–96°C</div></div><p>El método más versátil. Puede simular un espresso concentrado o un filtro limpio. La técnica invertida permite mayor control. Los campeonatos mundiales de AeroPress son un festival de creatividad.</p></div>
+  <div class="prep-card"><div class="prep-hdr"><div class="prep-icon">&#9711;</div><div><div class="prep-name">Chemex</div><div class="prep-sub">Filtro muy grueso · Máxima limpieza</div></div></div><div class="params"><div class="param"><span>Ratio:</span> 1:15–1:16</div><div class="param"><span>Tiempo:</span> 3:30–4:30 min</div></div><p>Filtro 20–30% más grueso que el V60 → retiene más aceites → taza aún más limpia y sedosa. Ideal para cafés delicados, florales, honey amarillos.</p></div>
+  <div class="prep-card"><div class="prep-hdr"><div class="prep-icon">&#9632;</div><div><div class="prep-name">French Press</div><div class="prep-sub">Inmersión total · Sin filtro papel · Cuerpo máximo</div></div></div><div class="params"><div class="param"><span>Tiempo:</span> 4 minutos</div><div class="param"><span>Molienda:</span> Gruesa</div></div><p>Filtro metálico deja pasar aceites → taza con mucho cuerpo, textura densa. Ideal para naturales brasileños, cafés con chocolate y nuez.</p></div>
+  <div class="prep-card"><div class="prep-hdr"><div class="prep-icon">&#9685;</div><div><div class="prep-name">Espresso</div><div class="prep-sub">9 bar · 25–30 seg · Alta concentración</div></div></div><div class="params"><div class="param"><span>Dosis:</span> 18–20g</div><div class="param"><span>Yield:</span> 36–40g</div><div class="param"><span>Temp:</span> 90–94°C</div></div><p>Amplifica todo: defectos y virtudes. Un natural con tostión media puede mostrar complejidad asombrosa. Un lavado etíope claro revela florales únicos. Un café mediocre en espresso será aún más mediocre.</p></div>
+  <div class="prep-card"><div class="prep-hdr"><div class="prep-icon">&#10052;</div><div><div class="prep-name">Cold Brew</div><div class="prep-sub">Agua fría · 12–24h · Sin acidez</div></div></div><div class="params"><div class="param"><span>Ratio:</span> 1:8 concentrado</div><div class="param"><span>Molienda:</span> Extra gruesa</div></div><p>Agua fría extrae solo azúcares y ácidos suaves → taza dulce, chocolatosa, sin acidez. Ideal para naturales brasileños. Se diluye 1:1 al servir. Dura hasta 2 semanas en nevera.</p></div>
+  <h3>Guía rápida: café → método</h3>
+  <table class="tbl">
+    <thead><tr><th>Si tu café es…</th><th>Método ideal</th><th>Por qué</th></tr></thead>
+    <tbody>
+      <tr><td>Etiopía lavado floral</td><td>V60, tostión clara</td><td>Preserva florales y acidez</td></tr>
+      <tr><td>Pink Bourbon / Wush Wush lavado</td><td>V60, Aeropress invertido</td><td>Saca la complejidad floral-frutal</td></tr>
+      <tr><td>Brasil natural chocolatoso</td><td>French Press, Cold Brew</td><td>Potencia cuerpo y dulzor</td></tr>
+      <tr><td>Kenia AA ácido</td><td>V60, Chemex</td><td>Limpieza que resalta la acidez frutal</td></tr>
+      <tr><td>Colombia Honey</td><td>Chemex, V60, Espresso</td><td>Balance dulce-ácido brilla en cualquiera</td></tr>
+      <tr><td>Natural anaeróbico intenso</td><td>Espresso, Aeropress</td><td>La concentración organiza los sabores</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- IX -->
+<section class="chapter reveal" id="cap9">
+  <div class="ch-num">Capítulo IX</div>
+  <h2 class="ch-title">Cómo leer un <em>empaque</em></h2>
+  <p class="ch-intro">Un buen empaque de specialty es una radiografía del café. Aquí todo lo que te deben decir.</p>
+  <div class="steps">
+    <div class="step"><div class="step-n">1</div><div class="step-body"><div class="step-title">País y región de origen</div><p class="step-text">"Colombia" es muy genérico. "Huila, Acevedo, Finca El Paraíso" es trazabilidad real. Más específico = más calidad probable.</p></div></div>
+    <div class="step"><div class="step-n">2</div><div class="step-body"><div class="step-title">Variedad</div><p class="step-text">Bourbon, Caturra, Gesha, Wush Wush, Pink Bourbon, etc. Sin variedad especificada, sospecha.</p></div></div>
+    <div class="step"><div class="step-n">3</div><div class="step-body"><div class="step-title">Proceso</div><p class="step-text">Lavado, Natural, Honey (qué tipo), Anaeróbico. La información más importante para predecir el sabor.</p></div></div>
+    <div class="step"><div class="step-n">4</div><div class="step-body"><div class="step-title">Altitud (msnm)</div><p class="step-text">1.400–1.800 = muy bueno. 1.800–2.200 = excepcional. "Alta montaña" sin número es vago.</p></div></div>
+    <div class="step"><div class="step-n">5</div><div class="step-body"><div class="step-title">Fecha de tostión ← La más importante</div><p class="step-text">Ventana óptima: 7–35 días post-tostión (filter), 10–45 días (espresso). Solo fecha de vencimiento = alerta roja.</p></div></div>
+    <div class="step"><div class="step-n">6</div><div class="step-body"><div class="step-title">Notas de cata</div><p class="step-text">Son guías subjetivas del tostador, no sabores inyectados. Úsalas como punto de partida, no garantía.</p></div></div>
+    <div class="step"><div class="step-n">7</div><div class="step-body"><div class="step-title">Puntuación SCA (opcional)</div><p class="step-text">+80 = specialty. +85 = excelente. +90 = extraordinario (rarísimo). El sweet spot calidad-precio está en 84–87 puntos.</p></div></div>
+  </div>
+  <div class="box box-red"><div class="box-tag">Red flags</div><p>Sin fecha de tostión · "Café gourmet" sin info · "100% Arábica" como único argumento · Sin variedad ni proceso · Sin válvula de desgasificación en empaque sellado.</p></div>
+  <div class="box box-green"><div class="box-tag">Señales de buen café</div><p>Fecha de tostión visible · Nombre del productor o finca · Variedad específica · Tipo de honey detallado · Altitud exacta · Tostador local con nombre propio · Válvula unidireccional.</p></div>
+</section>
+
+<!-- X -->
+<section class="chapter reveal" id="cap10">
+  <div class="ch-num">Capítulo X</div>
+  <h2 class="ch-title">Notas de cata &amp; <em>Vocabulario</em></h2>
+  <p class="ch-intro">Para degustar café con propiedad hay un vocabulario específico. La Rueda de Sabores SCA organiza todo.</p>
+  <h3>Familias de sabor</h3>
+  <div class="card-grid">
+    <div class="card"><div class="card-icon">&#127800;</div><div class="card-title">Florales</div><p class="card-text">Jazmín, rosa, lavanda. Típico en Gesha, Wush Wush, Pink Bourbon lavado, Yirgacheffe claro.</p></div>
+    <div class="card"><div class="card-icon">&#127819;</div><div class="card-title">Cítricos / Ácidos</div><p class="card-text">Limón, naranja, pomelo. Kenia, Nariño, Etiopía lavado. La acidez de calidad es viva y agradable.</p></div>
+    <div class="card"><div class="card-icon">&#127826;</div><div class="card-title">Frutas rojas</div><p class="card-text">Cereza, fresa, frambuesa. Natural etíope, Bourbon rojo de altura.</p></div>
+    <div class="card"><div class="card-icon">&#127825;</div><div class="card-title">Frutas de hueso</div><p class="card-text">Durazno, albaricoque, ciruela. Honey amarillo, Bourbon amarillo.</p></div>
+    <div class="card"><div class="card-icon">&#127851;</div><div class="card-title">Chocolate / Nuez</div><p class="card-text">Cacao, chocolate negro, avellana. Brasil, Colombia media-oscura, French Press.</p></div>
+    <div class="card"><div class="card-icon">&#127852;</div><div class="card-title">Dulces / Caramelo</div><p class="card-text">Panela, miel, caramelo, vainilla. Honey rojo, Bourbon amarillo, naturales dulces.</p></div>
+    <div class="card"><div class="card-icon">&#127815;</div><div class="card-title">Herbáceos</div><p class="card-text">Hierba, té verde. Puede ser defecto (grano inmaduro) o característica (Sulawesi, Java).</p></div>
+    <div class="card"><div class="card-icon">&#127863;</div><div class="card-title">Fermentados / Vinosos</div><p class="card-text">Vino, kombucha, ron. Natural anaeróbico, Yemen. Buscado en specialty experimental.</p></div>
+  </div>
+  <h3>Atributos de calidad SCA</h3>
+  <table class="tbl">
+    <thead><tr><th>Atributo</th><th>Qué evalúa</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Fragancia / Aroma</strong></td><td>Olor en seco y al agregar agua. Primer contacto sensorial.</td></tr>
+      <tr><td><strong>Acidez</strong></td><td>No es agridez — es vivacidad. Puede ser cítrica, málica (manzana), fosfórica (Kenia), tartárica (uva).</td></tr>
+      <tr><td><strong>Cuerpo</strong></td><td>Peso y textura en boca. De aguado a mantequilloso.</td></tr>
+      <tr><td><strong>Dulzor</strong></td><td>Presente sin azúcar. Indica madurez y buen proceso.</td></tr>
+      <tr><td><strong>Retrogusto / Finish</strong></td><td>Lo que queda en boca al tragar. Un buen café tiene finish largo y agradable.</td></tr>
+      <tr><td><strong>Balance</strong></td><td>Ningún atributo domina agresivamente. Todos en armonía.</td></tr>
+      <tr><td><strong>Clean Cup</strong></td><td>Ausencia de defectos o sabores extraños.</td></tr>
+    </tbody>
+  </table>
+  <div class="box box-amber"><div class="box-tag">Hoja de ruta práctica</div><p><strong>Semanas 1–2:</strong> Un lavado etíope + un natural brasileño en V60. Compara.<br><br><strong>Semanas 3–4:</strong> Agrega un Honey. Compara los tres procesos juntos.<br><br><strong>Mes 2:</strong> El mismo café de dos tostadores distintos. Nota la diferencia.<br><br><strong>Mes 3:</strong> Busca un Pink Bourbon o Wush Wush del Huila. Lee el empaque completo.<br><br><strong>Mes 4+:</strong> Tu primer cupping formal. Empieza a ajustar recetas según el proceso del café.</p></div>
+</section>
+
+<!-- XI -->
+<section class="chapter reveal" id="cap11">
+  <div class="ch-num">Capítulo XI · Datos en Vivo</div>
+  <h2 class="ch-title">El Café <em>Hoy</em>: Crisis, Precios &amp; Futuro</h2>
+  <p class="ch-intro">El café no es solo historia y botánica — es un mercado global en ebullición. Entender el contexto actual te hace un consumidor mucho más consciente.</p>
+  <h3>El mercado en números — 2025/2026</h3>
+  <div class="stats-grid">
+    <div class="stat"><div class="stat-num">+71%</div><div class="stat-lbl">Subida precio Arábica en 2024</div></div>
+    <div class="stat"><div class="stat-num">$2.95</div><div class="stat-lbl">USD/lb Arábica · Abril 2026</div></div>
+    <div class="stat"><div class="stat-num">-33.5%</div><div class="stat-lbl">Producción Colombia Q1 2026</div></div>
+    <div class="stat"><div class="stat-num">-29%</div><div class="stat-lbl">Exportaciones Colombia Ene-Mar 2026</div></div>
+    <div class="stat"><div class="stat-num">+20.8%</div><div class="stat-lbl">Cosecha Brasil 2026/27 proyectada</div></div>
+    <div class="stat"><div class="stat-num">50%</div><div class="stat-lbl">Área cultivable en riesgo para 2050</div></div>
+  </div>
+  <div class="box box-red"><div class="box-tag">La montaña rusa de precios</div><p>Entre 2021 y 2024, el café vivió ciclos de alta volatilidad. La sequía histórica de Brasil (2024), el colapso de Vietnam por tifones y la caída colombiana por lluvias excesivas empujaron el Arábica a <strong>máximos de 50 años</strong> en diciembre de 2024. En 2026, Brasil se recupera con cosecha récord proyectada de 75 millones de sacos — primer superávit global en cinco años.</p></div>
+  <h3>Colombia: una tormenta perfecta</h3>
+  <p>La Federación Nacional de Cafeteros describe 2026 como <strong>"un año muy exigente"</strong>. Lluvias incesantes dañaron la floración (oct–dic 2025). Resultado: producción -33.5% en Q1 2026, exportaciones -29%. La carga de café pergamino superó los $2.000.000 COP en febrero — máximo histórico.</p>
+  <div class="box box-green"><div class="box-tag">La respuesta colombiana</div><p>La FNC apuesta por calidad sobre cantidad: experiencias de origen, trazabilidad total y diferenciación varietal. Colombia lidera en co-fermentaciones experimentales — "co-fermented Colombian coffee" fue una de las señales de mayor crecimiento en Google Trends en enero-febrero 2026.</p></div>
+  <h3>Cambio climático y el futuro del café</h3>
+  <p>El Arábica es uno de los cultivos más sensibles al calentamiento. Temperaturas entre 25°C y 30°C ya comprometen su desarrollo. Colombia registra <strong>119 días anuales con temperaturas dañinas</strong>, 48 atribuibles al calentamiento por carbono. Sin adaptación, el área cultivable podría reducirse un 50% hacia 2050.</p>
+  <div class="card-grid">
+    <div class="card"><div class="card-icon">&#127777;</div><div class="card-title">Desplazamiento altitudinal</div><p class="card-text">Los cafetales suben. Zonas antes aptas se vuelven demasiado calientes. El suelo arriba no siempre tiene la misma calidad.</p></div>
+    <div class="card"><div class="card-icon">&#127783;</div><div class="card-title">Lluvias impredecibles</div><p class="card-text">La Niña trajo lluvias extremas que dañaron la floración. El ciclo cafetero tarda 8–9 meses de floración a cosecha, así que el daño se siente con rezago.</p></div>
+    <div class="card"><div class="card-icon">&#127807;</div><div class="card-title">Variedades resistentes</div><p class="card-text">CENICAFÉ trabaja en variedades adaptadas al calor. El Castillo y Tabi fueron primeros pasos. El Timor Hybrid aporta genes de Robusta que dan tolerancia.</p></div>
+    <div class="card"><div class="card-icon">&#127795;</div><div class="card-title">Sistemas agroforestales</div><p class="card-text">Café bajo sombra (guamo, nogal, plátano) regula temperatura y retiene agua. También mejora la taza — maduración más lenta produce granos más densos.</p></div>
+  </div>
+  <h3>Tendencias 2026</h3>
+  <div class="chips">
+    <span class="chip chip-g">&#8593; Co-fermentación con frutas y botánicos</span>
+    <span class="chip chip-g">&#8593; Fermentaciones anaeróbicas +200 horas</span>
+    <span class="chip chip-g">&#8593; Cafés asiáticos (Tailandia, China, India)</span>
+    <span class="chip chip-g">&#8593; Coffee RTD premium</span>
+    <span class="chip chip-a">&#128293; IA en perfilado de tostión</span>
+    <span class="chip chip-a">&#128293; Microtostadores con identidad propia</span>
+    <span class="chip chip-g">&#8593; Café funcional (hongos, adaptogens, proteína)</span>
+    <span class="chip chip-g">&#8593; Descafeinados de proceso natural</span>
+    <span class="chip chip-r">&#9888; Precios al alza · disponibilidad en riesgo</span>
+    <span class="chip chip-r">&#9888; Matcha como competidor directo</span>
+  </div>
+  <div class="box box-blue"><div class="box-tag">Lo que significa para ti</div><p><strong>1. El café va a costar más</strong> — clima + demanda creciente + costos de producción. Un café que pagas bien hoy sostiene a un productor bajo presión climática real.<br><br><strong>2. Los lotes colombianos 2026 son escasos</strong> — si encuentras un Pink Bourbon o Wush Wush del Huila de este año, es oro.<br><br><strong>3. Experimenta con Asia</strong> — Tailandia, China e India ofrecen terroirs fascinantes antes de que el mundo los descubra masivamente.<br><br><strong>4. Sé escéptico con los co-fermentados</strong> — muchos los usan para ocultar granos mediocres bajo sabores intensos. Lee el origen, variedad y tostador.</p></div>
+</section>
+
+<!-- XII — CALCULADORA -->
+<section class="chapter reveal" id="cap12">
+  <div class="ch-num">Capítulo XII · Herramienta</div>
+  <h2 class="ch-title"><em>Calculadora</em> de café</h2>
+  <p class="ch-intro">Ingresa los gramos de café y obtén al instante las recetas exactas para cada método. Haz clic en cualquier tarjeta para ver la guía paso a paso.</p>
+
+  <div id="calc-section">
+    <div class="calc-input-row">
+      <span class="calc-lbl">CAFÉ MOLIDO</span>
+      <input class="gram-in" type="number" id="g" value="15" min="1" max="500">
+      <span class="gram-unit">g</span>
+      <span class="calc-hint" id="hint">Típico: 15–18g para 1 taza</span>
+    </div>
+    <div class="methods-grid" id="mgrid"></div>
+    <div class="detail" id="dpanel"></div>
+  </div>
+</section>
+
+<footer>
+  <p>EL GRAN CURSO DEL CAFÉ · 12 CAPÍTULOS · DE LA SEMILLA A LA TAZA</p>
+  <p>Coffea arabica · Terroir · Procesos · Tostión · Preparación · 2026</p>
+  <p style="margin-top:10px;opacity:.4;font-size:10px">Datos: FNC · Bloomberg Línea · Climate Central · Forest Coffee · Perfect Daily Grind · Actualizado Mayo 2026</p>
+</footer>
+
+<script>
+(function(){
+  // ── SCROLL REVEAL ──
+  var ro=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('visible')});},{threshold:.07});
+  document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el)});
+
+  // ── FLOAT NAV ──
+  var fn=document.getElementById('floatNav'),nb=document.getElementById('navBtn'),nl=document.getElementById('navLinks'),hero=document.querySelector('.hero');
+  var ho=new IntersectionObserver(function(e){e.forEach(function(x){if(!x.isIntersecting){fn.classList.remove('hidden')}else{fn.classList.add('hidden');fn.classList.remove('open')}})},{threshold:.1});
+  ho.observe(hero);
+  nb.addEventListener('click',function(){fn.classList.toggle('open')});
+  nl.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){fn.classList.remove('open')})});
+  var chs=document.querySelectorAll('.chapter[id]'),lks=nl.querySelectorAll('a');
+  var cao=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){var id=x.target.id;lks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id)})}})},{threshold:.35});
+  chs.forEach(function(c){cao.observe(c)});
+
+  // ── CALCULADORA ──
+  var M=[
+    {id:'v60',name:'V60 / Dripper',icon:'△',cls:'mc-v60',dp:'dp-v60',ratio:15.5,temp:'92–96°C',grind:'Media',time:'2:30–3:30 min',
+     steps:function(g){var w=Math.round(g*15.5),b=Math.round(g*2),r2=Math.round(w*.4),r3=Math.round(w*.7);return['Pre-infusión (bloom): vierte '+b+' ml lentamente. Espera 30–45 seg hasta que el café deje de burbujear.','Primera vertida: agrega hasta '+r2+' ml en círculos. Pausa 20 seg.','Segunda vertida: lleva hasta '+r3+' ml. Espiral de adentro hacia afuera.','Vertida final: completa los '+w+' ml. El dripper debe drenar en ~2:00 desde el inicio.','El filtro debe quedar parejo y seco. Muy lento: muele más grueso. Muy rápido: muele más fino.']}},
+    {id:'aero',name:'AeroPress',icon:'&#9679;',cls:'mc-aero',dp:'dp-aero',ratio:13,temp:'80–96°C',grind:'Media-fina',time:'1:00–2:30 min',
+     steps:function(g){var w=Math.round(g*13);return['Coloca y pre-humedece el filtro. Ensambla sobre tu taza.','Agrega '+g+'g de café molido media-fino. Empareja.','Vierte '+w+' ml de agua a 85°C. Revuelve 3–4 veces suave.','Coloca el émbolo. Espera 1–2 min según tu preferencia.','Presiona suave y constante en ~30 seg. Detente al escuchar el siseo de aire.']}},
+    {id:'chemex',name:'Chemex',icon:'&#9711;',cls:'mc-chemex',dp:'dp-chemex',ratio:16,temp:'93–96°C',grind:'Media-gruesa',time:'3:30–4:30 min',
+     steps:function(g){var w=Math.round(g*16),b=Math.round(g*2.5),r2=Math.round(w*.35),r3=Math.round(w*.65);return['Dobla el filtro (3 capas hacia el pico). Pre-humedece y descarta el agua.','Bloom: vierte '+b+' ml en círculos. Espera 45 seg — el filtro grueso necesita más tiempo.','Primera vertida hasta '+r2+' ml, movimiento circular amplio. Pausa 30 seg.','Segunda vertida hasta '+r3+' ml. Descenso lento es normal.','Vertida final hasta '+w+' ml. Extracción total entre 3:30 y 4:30 min.']}},
+    {id:'french',name:'French Press',icon:'&#9632;',cls:'mc-french',dp:'dp-french',ratio:13,temp:'93–96°C',grind:'Gruesa',time:'4:00 min',
+     steps:function(g){var w=Math.round(g*13);return['Pre-calienta la French Press con agua caliente. Descarta.','Agrega '+g+'g de café molido grueso. La molienda gruesa evita el amargor.','Vierte '+w+' ml uniformemente. Revuelve suave.','Tapa sin presionar. Espera exactamente 4 minutos.','Presiona lentamente. Sirve de inmediato — no dejes el café con el poso.']}},
+    {id:'esp',name:'Espresso',icon:'&#9685;',cls:'mc-esp',dp:'dp-esp',ratio:2,temp:'90–94°C',grind:'Fina',time:'25–30 seg',isEsp:true,
+     steps:function(g){var y=Math.round(g*2);return['Distribuye '+g+'g en el portafiltro. Empareja con el dedo.','Tampa con presión uniforme ~15 kg. Superficie perfectamente plana.','Flujo objetivo: '+y+' ml en taza en 25–30 seg a 9 bar.','Muy rápido (&lt;20 seg): muele más fino. Muy lento (&gt;35 seg): muele más grueso.','Crema avellana-dorada que persiste ~90 seg = extracción correcta.']}},
+    {id:'moka',name:'Moka / Greca',icon:'&#9649;',cls:'mc-moka',dp:'dp-moka',ratio:7,temp:'Agua pre-caliente',grind:'Media-fina',time:'4–6 min',
+     steps:function(g){var w=Math.round(g*7);return['Usa agua pre-caliente en la cámara inferior hasta la válvula (~'+w+' ml).','Llena el filtro con '+g+'g de café SIN compactar. La moka no necesita tampado.','Ensambla y coloca a fuego medio-bajo. Temperatura baja = mejor extracción.','Cuando el café comience a salir, baja el fuego al mínimo.','Retira al primer gorgoteo de vapor. El café quemado sale al final — evítalo.']}},
+    {id:'cold',name:'Cold Brew',icon:'&#10052;',cls:'mc-cold',dp:'dp-cold',ratio:8,temp:'Agua fría',grind:'Extra gruesa',time:'12–24 horas',isCold:true,
+     steps:function(g){var w=Math.round(g*8),d=Math.round(w*.5);return['Muele '+g+'g muy grueso (como granos partidos). Evita el amargor en extracción lenta.','Mezcla con '+w+' ml de agua fría en un frasco. Revuelve bien.','Cubre y refrigera 12–24 horas. Más tiempo = más cuerpo.','Filtra con papel o tela fina. Puede requerir doble filtrado.','Concentrado listo. Diluye 1:1 (~'+d+' ml de agua o leche por porción). Dura 2 semanas.']}},
+    {id:'turk',name:'Café turco',icon:'&#9670;',cls:'mc-turk',dp:'dp-turk',ratio:10,temp:'Calor gradual',grind:'Extra fina (harina)',time:'3–5 min',
+     steps:function(g){var w=Math.round(g*10);return['Molido extra fino — casi harina. Es el más fino de todos los métodos.','Mezcla '+g+'g con '+w+' ml de agua FRÍA en el cezve. Agrega azúcar ahora si deseas.','Calienta a fuego muy bajo sin revolver. La espuma comenzará a formarse.','Cuando la espuma suba sin hervir, retira y vierte la espuma en la taza.','Regresa al fuego un momento. Sirve con cuidado. Espera 1 min — el poso cae al fondo.']}}
+  ];
+  var activeId=null;
+  var gi=document.getElementById('g'),grid=document.getElementById('mgrid'),panel=document.getElementById('dpanel'),hint=document.getElementById('hint');
+  function getG(){return Math.max(1,parseInt(gi.value)||15)}
+  function water(m,g){return Math.round(g*m.ratio)}
+  function renderCards(){
+    var g=getG();grid.innerHTML='';
+    M.forEach(function(m){
+      var w=water(m,g),div=document.createElement('div');
+      div.className='mc '+m.cls+(activeId===m.id?' active':'');
+      div.innerHTML='<span class="mc-icon">'+m.icon+'</span>'
+        +'<div class="mc-name">'+m.name+'</div>'
+        +'<div class="mc-pill">'+w+' ml agua</div>'
+        +(m.isEsp?'<div class="mc-pill">'+Math.round(g*2)+' ml en taza</div>':'')
+        +(m.isCold?'<div class="mc-pill" style="font-size:11px">diluir 1:1 al servir</div>':'')
+        +'<div class="mc-params"><span class="mc-chip">'+m.temp+'</span><span class="mc-chip">'+m.grind+'</span><span class="mc-chip">'+m.time+'</span></div>';
+      div.addEventListener('click',function(){activeId=activeId===m.id?null:m.id;renderCards();renderPanel()});
+      grid.appendChild(div);
+    });
+  }
+  function renderPanel(){
+    if(!activeId){panel.className='detail';return}
+    var m=M.find(function(x){return x.id===activeId}),g=getG(),w=water(m,g);
+    var ratio=m.isEsp?'1:2':m.isCold?'1:8 concentrado':'1:'+m.ratio;
+    panel.className='detail show '+m.dp;
+    panel.innerHTML='<div class="detail-title">'+m.icon+' '+m.name+' — '+g+'g de café → '+w+' ml de agua</div>'
+      +'<div class="ratio-bar">'
+      +'<div class="rbar rbar-coffee" style="width:'+Math.min(g*2.5,90)+'px"></div>'
+      +'<span class="rlbl" style="margin:0 8px">café '+g+'g</span>'
+      +'<div class="rbar rbar-water" style="width:'+Math.min(w/5,200)+'px"></div>'
+      +'<span class="rlbl" style="margin-left:8px">agua '+w+'ml</span>'
+      +'<span class="rlbl" style="margin-left:auto">ratio '+ratio+'</span>'
+      +'</div>'
+      +'<ol class="steps-ol">'+m.steps(g).map(function(s){return'<li>'+s+'</li>'}).join('')+'</ol>';
+  }
+  gi.addEventListener('input',function(){
+    renderCards();renderPanel();
+    var g=getG();
+    hint.textContent=g<8?'Muy poco — prueba al menos 10g':g<=12?'Ideal para 1 taza pequeña':g<=18?'Típico para 1 taza estándar':g<=30?'Para 2 tazas':g<=60?'Lote para 3–4 tazas':'Producción en volumen';
+  });
+  renderCards();renderPanel();
+})();
+</script>
+</body>
+</html>
